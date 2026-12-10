@@ -2,11 +2,11 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="iconos-svg/app/icono-app-con-nombre-light.svg">
     <source media="(prefers-color-scheme: light)" srcset="iconos-svg/app/icono-app-con-nombre.svg">
-    <img src="iconos-svg/app/icono-app-con-nombre-light.svg" alt="Apolo Music" height="92" />
+    <img src="iconos-svg/app/icono-app-con-nombre-light.svg" alt="IvJe Music" height="92" />
   </picture>
 </p>
 
-<h1 align="center">Apolo Music</h1>
+<h1 align="center">IvJe Music</h1>
 
 <p align="center">
   <strong>La elegancia de Apple Music en Android. Sin anuncios. Sin cuentas. Sin límites.</strong><br/>
@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/RicardoSync/Apolo-Music/releases/latest">
-    <img src="https://img.shields.io/github/v/release/RicardoSync/Apolo-Music?label=Descargar%20APK%20Gratis&color=FA243C&style=for-the-badge&logo=android&logoColor=white" alt="Descargar última versión APK" />
+  <a href="https://github.com/RicardoSync/IvJe Music-Music/releases/latest">
+    <img src="https://img.shields.io/github/v/release/RicardoSync/IvJe Music-Music?label=Descargar%20APK%20Gratis&color=FA243C&style=for-the-badge&logo=android&logoColor=white" alt="Descargar última versión APK" />
   </a>
   <a href="https://whatsapp.com/channel/0029Vb9djFBHVvTZLep5at0k">
     <img src="https://img.shields.io/badge/Canal%20de%20WhatsApp-Unirme-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Canal Oficial de WhatsApp" />
@@ -41,7 +41,7 @@
         <sub>Recomendaciones y mini-player flotante</sub>
       </td>
       <td align="center" width="33%">
-        <img src="referencias/player.png" alt="Reproductor Apolo Music" width="230" /><br/>
+        <img src="referencias/player.png" alt="Reproductor IvJe Music" width="230" /><br/>
         <strong>Reproductor Inmersivo</strong><br/>
         <sub>Audio HQ (AAC/Opus) y fondo dinámico</sub>
       </td>
@@ -72,17 +72,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/RicardoSync/Apolo-Music/releases/latest">
-    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Probar%20Apolo%20Music%20ahora%20(APK)-FA243C?style=for-the-badge" alt="Probar Apolo Music ahora" />
+  <a href="https://github.com/RicardoSync/IvJe Music-Music/releases/latest">
+    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Probar%20IvJe Music%20Music%20ahora%20(APK)-FA243C?style=for-the-badge" alt="Probar IvJe Music ahora" />
   </a>
 </p>
 
 ---
 
-## ¿Por qué probar Apolo Music?
+## ¿Por qué probar IvJe Music?
 
 > **¿Cansado de apps lentas, llenas de anuncios o que te cortan la música al apagar la pantalla?**
-> Apolo Music nace para devolverle el protagonismo a tu música con una experiencia limpia, rápida y cuidada al detalle.
+> IvJe Music nace para devolverle el protagonismo a tu música con una experiencia limpia, rápida y cuidada al detalle.
 
 | | Lo que obtienes desde el primer minuto |
 | :--- | :--- |
@@ -97,9 +97,9 @@
 
 ## Instalación rápida en Android (30 segundos)
 
-1. Descarga el archivo **`.apk`** desde la **[última versión publicada](https://github.com/RicardoSync/Apolo-Music/releases/latest)**.
+1. Descarga el archivo **`.apk`** desde la **[última versión publicada](https://github.com/RicardoSync/IvJe Music-Music/releases/latest)**.
 2. Ábrelo en tu dispositivo Android (si el sistema lo solicita, permite *Instalar apps de fuentes desconocidas*).
-3. ¡Listo! Disfruta tu música. Además, Apolo te avisará automáticamente dentro de la app cuando salga una nueva versión.
+3. ¡Listo! Disfruta tu música. Además, IvJe Music te avisará automáticamente dentro de la app cuando salga una nueva versión.
 
 > **¿Quieres enterarte de novedades o sugerir mejoras?** Únete al **[Canal Oficial de WhatsApp](https://whatsapp.com/channel/0029Vb9djFBHVvTZLep5at0k)** o envía tus comentarios directamente desde *Ajustes → Feedback y Soporte* dentro de la app.
 
@@ -108,7 +108,7 @@
 ## Cómo Funciona
 
 1. **Exploración y Búsqueda sin filtros**: Consulta el catálogo musical (Inicio, álbumes, artistas, playlists, búsqueda paginada e historial) sin cuentas adicionales.
-2. **Resolución y Reproducción de Audio**: Al elegir una pista, Apolo comprueba primero si está descargada en tu perfil activo; si no, resuelve el stream de mayor calidad disponible y lo reproduce mediante un servicio nativo en segundo plano (`audio_service` + `just_audio`).
+2. **Resolución y Reproducción de Audio**: Al elegir una pista, IvJe Music comprueba primero si está descargada en tu perfil activo; si no, resuelve el stream de mayor calidad disponible y lo reproduce mediante un servicio nativo en segundo plano (`audio_service` + `just_audio`).
 3. **Controles del Sistema**: Publica metadatos completos (`MediaItem`: título, artista, álbum, duración y carátula HD) y el estado de reproducción (`PlaybackState`) a Android para pantalla de bloqueo, notificaciones y dispositivos Bluetooth.
 4. **Letras Sincronizadas**: Consulta en paralelo múltiples fuentes (sílaba, palabra y línea), aplica compensación perceptual y sincroniza la animación con el reloj del reproductor.
 
@@ -116,7 +116,7 @@
 
 ## Telemetría: Qué, Cómo y Por Qué
 
-Apolo Music integra telemetría ligera y anónima orientada exclusivamente a mejorar la estabilidad y calidad del reproductor:
+IvJe Music integra telemetría ligera y anónima orientada exclusivamente a mejorar la estabilidad y calidad del reproductor:
 
 - **¿Para qué se usa?** Para conocer la adopción real de la app, medir tiempo de reproducción vs. pantalla activa y detectar patrones de uso (online vs. offline) que guíen mejoras de rendimiento.
 - **¿Cómo funciona?** Al abrir la app por primera vez genera un `client_id` UUID aleatorio local **sin datos personales** (no pide correo, teléfono ni cuenta). Envía un resumen ligero en JSON por HTTPS al servidor de Software Escobedo; si estás sin conexión, se omite silenciosamente sin afectar la reproducción.
@@ -137,8 +137,8 @@ Apolo Music integra telemetría ligera y anónima orientada exclusivamente a mej
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/RicardoSync/Apolo-Music.git
-cd Apolo-Music
+git clone https://github.com/RicardoSync/IvJe Music-Music.git
+cd IvJe Music-Music
 
 # 2. Instalar dependencias
 flutter pub get
@@ -168,7 +168,7 @@ Consulta la documentación completa de la arquitectura (DTO, DAO, Controller, Vi
 
 ### Proyecto Base / Backend: `ytm-rs`
 
-Apolo Music está basado y adaptado a partir de la investigación, lógica de backend, resolución de audio y sincronización de letras del proyecto open-source **[ytm-rs](https://github.com/grapedjuice/ytm-rs)**, creado por **[grapedjuice](https://github.com/grapedjuice)** y su comunidad de colaboradores bajo licencia **GPL-3.0**.
+IvJe Music está basado y adaptado a partir de la investigación, lógica de backend, resolución de audio y sincronización de letras del proyecto open-source **[ytm-rs](https://github.com/grapedjuice/ytm-rs)**, creado por **[grapedjuice](https://github.com/grapedjuice)** y su comunidad de colaboradores bajo licencia **GPL-3.0**.
 
 - Repositorio oficial de `ytm-rs`: https://github.com/grapedjuice/ytm-rs
 
@@ -196,4 +196,4 @@ Este proyecto se distribuye bajo la licencia **GNU General Public License v3.0 (
 
 ## Integración inicial JeoMusicPlayer
 
-Esta entrega experimental incorpora una primera adaptación Flutter de **CristalSkin**, waveform táctil, acceso al ecualizador y un menú Toolbox dentro del reproductor de Apolo. Se conserva el motor de reproducción y las funciones existentes de Apolo. Consulta [`INTEGRACION_JEO.md`](INTEGRACION_JEO.md) para el alcance, las limitaciones y los pasos de prueba.
+Esta entrega experimental incorpora una primera adaptación Flutter de **CristalSkin**, waveform táctil, acceso al ecualizador y un menú Toolbox dentro del reproductor de IvJe Music. Se conserva el motor de reproducción y las funciones existentes de IvJe Music. Consulta [`INTEGRACION_JEO.md`](INTEGRACION_JEO.md) para el alcance, las limitaciones y los pasos de prueba.

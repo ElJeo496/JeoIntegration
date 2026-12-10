@@ -37,7 +37,7 @@ class PackageReplacedReceiver : BroadcastReceiver() {
         }
         val notification = builder
             .setSmallIcon(R.drawable.ic_stat_apolo)
-            .setContentTitle("Apolo se actualizó" + (version?.let { " a v$it" } ?: ""))
+            .setContentTitle("IvJe Music se actualizó" + (version?.let { " a v$it" } ?: ""))
             .setContentText("Toca para abrir la nueva versión.")
             .setContentIntent(open)
             .setAutoCancel(true)
