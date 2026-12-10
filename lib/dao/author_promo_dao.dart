@@ -123,7 +123,7 @@ class AuthorPromoDao {
           TrackDto(
             id: vid,
             title: title,
-            artists: const [MediaLinkDto(name: 'Hades Mexa • Autor de Apolo')],
+            artists: const [MediaLinkDto(name: 'Hades Mexa • Autor de IvJe Music')],
             thumbs: [
               ThumbDto(
                 url: 'https://i.ytimg.com/vi/$vid/maxresdefault.jpg',

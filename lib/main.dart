@@ -59,9 +59,9 @@ Future<void> main() async {
     config: const AudioServiceConfig(
       androidNotificationChannelId:
           'mx.com.softwarescobedo.apolo.channel.audio',
-      androidNotificationChannelName: 'Apolo',
+      androidNotificationChannelName: 'IvJe Music',
       androidNotificationChannelDescription:
-          'Controles de reproducción de Apolo',
+          'Controles de reproducción de IvJe Music',
       androidNotificationIcon: 'drawable/ic_stat_apolo',
       androidNotificationOngoing: false,
       androidStopForegroundOnPause: true,
@@ -253,7 +253,7 @@ class _AppleYtmAppState extends State<AppleYtmApp> with WidgetsBindingObserver {
     return PlaylistScope(
       controller: _playlistController,
       child: CupertinoApp(
-        title: 'Apolo',
+        title: 'IvJe Music',
         debugShowCheckedModeBanner: false,
         theme: AppleMusicTheme.darkTheme,
         home: RootShell(

@@ -44,6 +44,8 @@ class EqualizerController extends ChangeNotifier {
   static const String customId = 'personalizado';
 
   bool _enabled = false;
+  bool _superBass = false;
+  bool get superBass => _superBass;
   String _presetId = 'plano';
   List<double> _custom = List.filled(5, 0);
   AndroidEqualizerParameters? _params;
@@ -77,6 +79,17 @@ class EqualizerController extends ChangeNotifier {
       notifyListeners();
       _apply();
     }).catchError((_) {}));
+  }
+
+  Future<void> setSuperBass(bool value) async {
+    _superBass = value;
+    if (value && !_enabled) {
+      _enabled = true;
+      if (supported) await _safeEnable(true);
+    }
+    notifyListeners();
+    _apply();
+    _save();
   }
 
   Future<void> setEnabled(bool value) async {
@@ -154,14 +167,30 @@ class EqualizerController extends ChangeNotifier {
     if (!supported || p == null) return;
     for (final band in p.bands) {
       // just_audio reports centre frequencies in Hz.
-      final db = _enabled ? curveAt(band.centerFrequency).clamp(p.minDecibels, p.maxDecibels) : 0.0;
+      final bass = _superBass ? _bassCurveAt(band.centerFrequency) : 0.0;
+      final db = _enabled ? (curveAt(band.centerFrequency) + bass).clamp(p.minDecibels, p.maxDecibels) : 0.0;
       unawaited(band.setGain(db.toDouble()).catchError((_) {}));
     }
   }
 
+  double _bassCurveAt(double hz) {
+    const bassDb = [6.0, 4.0, 1.0, 0.0, 0.0];
+    final x = math.log(hz.clamp(20.0, 20000.0));
+    final xs = referenceHz.map(math.log).toList();
+    if (x <= xs.first) return bassDb.first;
+    if (x >= xs.last) return bassDb.last;
+    for (var i = 0; i < xs.length - 1; i++) {
+      if (x <= xs[i + 1]) {
+        final t = (x - xs[i]) / (xs[i + 1] - xs[i]);
+        return bassDb[i] + (bassDb[i + 1] - bassDb[i]) * t;
+      }
+    }
+    return 0;
+  }
+
   Future<File> _file() async {
     final dir = await getApplicationDocumentsDirectory();
-    return File('${dir.path}/apolo_equalizer.json');
+    return File('${dir.path}/ivje_equalizer.json');
   }
 
   Future<void> _load() async {
@@ -172,6 +201,7 @@ class EqualizerController extends ChangeNotifier {
       if (!await f.exists()) return;
       final data = jsonDecode(await f.readAsString()) as Map<String, dynamic>;
       _enabled = data['enabled'] == true;
+      _superBass = data['superBass'] == true;
       _presetId = (data['preset'] as String?) ?? 'plano';
       final c = (data['custom'] as List?)?.map((e) => (e as num).toDouble()).toList();
       if (c != null && c.length == 5) _custom = c;
@@ -184,6 +214,7 @@ class EqualizerController extends ChangeNotifier {
       final f = await _file();
       await f.writeAsString(jsonEncode({
         'enabled': _enabled,
+        'superBass': _superBass,
         'preset': _presetId,
         'custom': _custom,
       }));

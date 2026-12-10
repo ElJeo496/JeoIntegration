@@ -187,7 +187,7 @@ class TelemetryDao {
             Uri.parse(endpointUrl),
             headers: const {
               'Content-Type': 'application/json',
-              'X-Apolo-Key': _apiKey,
+              'X-IvJe Music-Key': _apiKey,
             },
             body: jsonEncode(payload),
           )

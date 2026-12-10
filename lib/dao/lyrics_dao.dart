@@ -27,7 +27,8 @@ class LyricsDao {
 
   LyricsDao(this._ytm, {http.Client? client}) : _http = client ?? http.Client();
 
-  /// Fetches lyrics in parallel from Unison, LRCLib, and YouTube Music's Lyrics tab.
+  /// Fetches lyrics in parallel from Unison, LRCLib, and YouTube Music. Local files
+  // use title/artist matching with LRCLib; their filesystem path is never sent.
   Future<LyricsSetDto> fetchLyrics(TrackDto track) async {
     final cached = _memoryCache[track.id];
     if (cached != null) return cached;

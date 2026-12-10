@@ -44,13 +44,13 @@ class MusicStorageOption {
 class BackupDao {
   static const String _storageConfigName = 'apolo_storage_config.json';
   static const String _backupMetaName = 'backup_meta.json';
-  static const String _androidPublicMusic = '/storage/emulated/0/Music/Apolo';
+  static const String _androidPublicMusic = '/storage/emulated/0/Music/IvJe Music';
   static const String _androidPublicDownload =
-      '/storage/emulated/0/Download/ApoloMusic';
+      '/storage/emulated/0/Download/IvJe MusicMusic';
   static const String _androidPublicDocsMusic =
-      '/storage/emulated/0/Documents/ApoloMusic';
+      '/storage/emulated/0/Documents/IvJe MusicMusic';
   static const String _androidPublicBackup =
-      '/storage/emulated/0/Documents/ApoloBackup';
+      '/storage/emulated/0/Documents/IvJe MusicBackup';
 
   static const List<String> _rootConfigFiles = [
     'apolo_search_history.json',
@@ -103,13 +103,13 @@ class BackupDao {
       final cut = path.indexOf('/Android/data/');
       if (cut <= 0) continue;
       final volume = path.substring(0, cut);
-      final public = Directory('$volume/Music/Apolo');
+      final public = Directory('$volume/Music/IvJe Music');
       if (await _ensureWritable(public)) {
         options.add(MusicStorageOption(
             label: 'Tarjeta SD', path: public.path, removable: true));
         continue;
       }
-      final private = Directory('$path/ApoloMusic');
+      final private = Directory('$path/IvJe MusicMusic');
       if (await _ensureWritable(private)) {
         options.add(MusicStorageOption(
           label: 'Tarjeta SD',
@@ -172,7 +172,7 @@ class BackupDao {
       try {
         final ext = await getExternalStorageDirectory();
         if (ext != null) {
-          final extMusic = Directory('${ext.path}/ApoloMusic');
+          final extMusic = Directory('${ext.path}/IvJe MusicMusic');
           if (await _ensureWritable(extMusic)) {
             await _saveStorageConfig(appDir, musicBasePath: extMusic.path);
             return extMusic;
@@ -206,7 +206,7 @@ class BackupDao {
       try {
         final ext = await getExternalStorageDirectory();
         if (ext != null) {
-          final extBackup = Directory('${ext.path}/ApoloBackup');
+          final extBackup = Directory('${ext.path}/IvJe MusicBackup');
           if (await _ensureWritable(extBackup)) {
             return extBackup;
           }
@@ -543,7 +543,7 @@ class BackupDao {
       candidates.add('$_androidPublicMusic/.apolo_backup');
       try {
         final ext = await getExternalStorageDirectory();
-        if (ext != null) candidates.add('${ext.path}/ApoloBackup');
+        if (ext != null) candidates.add('${ext.path}/IvJe MusicBackup');
       } catch (_) {}
     }
     candidates.add('${appDir.path}/apolo_backup');

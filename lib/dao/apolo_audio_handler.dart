@@ -89,8 +89,8 @@ class ApoloAudioHandler extends BaseAudioHandler with SeekHandler {
       MediaItem(
         id: track.id,
         title: track.title,
-        artist: track.artistLine.isNotEmpty ? track.artistLine : 'Apolo',
-        album: track.album?.name ?? 'Apolo',
+        artist: track.artistLine.isNotEmpty ? track.artistLine : 'IvJe Music',
+        album: track.album?.name ?? 'IvJe Music',
         duration: resolvedDuration,
         artUri: artUri,
       ),

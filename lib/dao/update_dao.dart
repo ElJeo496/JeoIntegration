@@ -92,7 +92,7 @@ class UpdateDao {
     try {
       final resp = await httpClient.get(
         Uri.parse(latestEndpoint),
-        headers: {'User-Agent': 'Apolo-Music/$_currentVersion'},
+        headers: {'User-Agent': 'IvJe Music-Music/$_currentVersion'},
       ).timeout(const Duration(seconds: 10));
       if (resp.statusCode != 200) return null;
       final data = jsonDecode(resp.body) as Map<String, dynamic>;
@@ -238,7 +238,7 @@ class UpdateDao {
         content: const Padding(
           padding: EdgeInsets.only(top: 8),
           child: Text(
-            'Para que Apolo se actualice solo cuando publiquemos una versión '
+            'Para que IvJe Music se actualice solo cuando publiquemos una versión '
             'nueva, activa "Permitir de esta fuente" en la siguiente pantalla.',
           ),
         ),
@@ -279,7 +279,7 @@ class UpdateDao {
       lastPct = pct;
       download.value = UpdateDownloadState(info, UpdateDownloadPhase.downloading, p);
       unawaited(ProgressNotificationDao.updateProgress(
-        title: 'Actualizando Apolo a v${info.version}',
+        title: 'Actualizando IvJe Music a v${info.version}',
         text: '$pct %',
         progress: p,
       ));
@@ -291,7 +291,7 @@ class UpdateDao {
     }
     download.value = UpdateDownloadState(info, UpdateDownloadPhase.installing, 1);
     await ProgressNotificationDao.updateProgress(
-      title: 'Instalando Apolo v${info.version}',
+      title: 'Instalando IvJe Music v${info.version}',
       text: 'La app se reiniciará en unos segundos',
     );
     final ok = await install(apk);
