@@ -466,8 +466,8 @@ class _GlobalHero extends StatelessWidget {
           ),
           child: Row(
             children: [
-              DailyMixCover(mix: mix, size: 128),
-              const SizedBox(width: 14),
+              DailyMixCover(mix: mix, size: 112),
+              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -499,12 +499,13 @@ class _GlobalHero extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        _pill(CupertinoIcons.play_fill, 'Reproducir', () {
+                        Flexible(child: _pill(CupertinoIcons.play_fill, 'Reproducir', () {
                           HapticFeedback.lightImpact();
                           onPlay(false);
-                        }),
-                        const SizedBox(width: 8),
+                        })),
+                        const SizedBox(width: 6),
                         _pill(CupertinoIcons.shuffle, null, () {
                           HapticFeedback.lightImpact();
                           onPlay(true);
@@ -526,7 +527,7 @@ class _GlobalHero extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: label == null ? 10 : 14,
+          horizontal: label == null ? 9 : 10,
           vertical: 8,
         ),
         decoration: BoxDecoration(

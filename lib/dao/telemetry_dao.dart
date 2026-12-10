@@ -47,33 +47,8 @@ class TelemetryDao {
   }) : _http = client ?? http.Client();
 
   Future<void> start() async {
-    if (_started) return;
+    // Privacy: usage, playback and profile telemetry are disabled.
     _started = true;
-    _clientId = await loadOrCreateClientId();
-
-    _player.addListener(_onPlayerChanged);
-    _profiles.addListener(_onProfileChanged);
-    _lastProfileName = _profiles.activeProfile.name;
-
-    // 1-second local accumulator for playback time, foreground & background time
-    _tickTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (_inForeground) {
-        _pendingAppSec++;
-      } else {
-        _pendingBackgroundSec++;
-      }
-      if (_player.isPlaying) {
-        _pendingPlaybackSec++;
-      }
-    });
-
-    // Periodic heartbeat every 60 seconds
-    _flushTimer = Timer.periodic(const Duration(seconds: 60), (_) {
-      unawaited(flush(accion: 'heartbeat'));
-    });
-
-    // Initial launch ping
-    unawaited(flush(accion: 'app_open'));
   }
 
   void setAppForeground(bool foreground) {
@@ -129,84 +104,7 @@ class TelemetryDao {
     String? trackArtist,
     bool? offline,
   }) async {
-    final cid = _clientId;
-    if (cid == null || cid.isEmpty) return;
-
-    final playDelta = _pendingPlaybackSec;
-    final appDelta = _pendingAppSec;
-    final bgDelta = _pendingBackgroundSec;
-    _pendingPlaybackSec = 0;
-    _pendingAppSec = 0;
-    _pendingBackgroundSec = 0;
-
-    final activeProfile = _profiles.activeProfile;
-    String? avatarBase64;
-    String? avatarHash;
-    final avatarPath = activeProfile.avatarPath;
-    if (avatarPath != null && avatarPath.isNotEmpty) {
-      try {
-        final f = File(avatarPath);
-        if (await f.exists()) {
-          final bytes = await f.readAsBytes();
-          if (bytes.isNotEmpty && bytes.length <= 150 * 1024) {
-            avatarHash = sha1.convert(bytes).toString();
-            if (avatarHash != _lastSentAvatarHash) {
-              avatarBase64 = base64Encode(bytes);
-            }
-          }
-        }
-      } catch (_) {}
-    }
-
-    final currentTrack = _player.currentTrack;
-    final payload = <String, dynamic>{
-      'accion': accion,
-      'client_id': cid,
-      'nombre_usuario': activeProfile.name,
-      'avatar_hash': ?avatarHash,
-      'avatar_base64': ?avatarBase64,
-      'plataforma': Platform.operatingSystem,
-      'os_version': Platform.operatingSystemVersion,
-      'dispositivo': _deviceLabel(),
-      'app_version': UpdateDao.currentVersion,
-      'perfil_activo': activeProfile.name,
-      'perfiles_count': _profiles.profiles.length,
-      'total_descargas': _downloads.downloads.length,
-      'segundos_reproduccion': playDelta,
-      'segundos_app': appDelta,
-      'segundos_segundo_plano': bgDelta,
-      'cancion_titulo': trackTitle ?? currentTrack?.title,
-      'cancion_artista': trackArtist ?? currentTrack?.artistLine,
-      'modo_offline': offline ?? (_player.currentStream?.isLocal ?? false),
-      'fecha_cliente': DateTime.now().toIso8601String(),
-    };
-
-    try {
-      final resp = await _http
-          .post(
-            Uri.parse(endpointUrl),
-            headers: const {
-              'Content-Type': 'application/json',
-              'X-IvJe Music-Key': _apiKey,
-            },
-            body: jsonEncode(payload),
-          )
-          .timeout(const Duration(seconds: 8));
-      if (resp.statusCode >= 200 && resp.statusCode < 300) {
-        if (avatarHash != null && avatarBase64 != null) {
-          _lastSentAvatarHash = avatarHash;
-        }
-      } else {
-        // Re-accumulate time on transient failure so stats stay accurate
-        _pendingPlaybackSec += playDelta;
-        _pendingAppSec += appDelta;
-        _pendingBackgroundSec += bgDelta;
-      }
-    } catch (_) {
-      _pendingPlaybackSec += playDelta;
-      _pendingAppSec += appDelta;
-      _pendingBackgroundSec += bgDelta;
-    }
+    // Intentionally no network request: profile data stays on this device.
   }
 
   static String _deviceLabel() {

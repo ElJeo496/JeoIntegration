@@ -9,10 +9,8 @@ import '../../app/apple_music_theme.dart';
 import '../../controller/profile_controller.dart';
 import '../../dao/backup_dao.dart';
 
-/// Mandatory first-run profile setup shown right after the WhatsApp community
-/// launcher. Requires both a username and a gallery-picked avatar photo, and
-/// informs the user that both are sent to softwarescobedo.com.mx for app usage
-/// statistics.
+/// Mandatory first-run profile setup. The username and avatar are stored
+/// locally on the device and are not uploaded as telemetry.
 class UserOnboardingDialog {
   static const String _flagName = 'apolo_user_setup.flag';
 
@@ -320,41 +318,6 @@ class _UserOnboardingSheetState extends State<_UserOnboardingSheet> {
               ),
 
               const SizedBox(height: 14),
-
-              // Explicit telemetry & privacy notice
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: const Color(0x180A84FF),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: const Color(0x440A84FF),
-                    width: 0.8,
-                  ),
-                ),
-                child: const Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      CupertinoIcons.info_circle_fill,
-                      color: CupertinoColors.systemBlue,
-                      size: 18,
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        'Tu nombre de usuario y avatar se envían de forma segura a softwarescobedo.com.mx para estadísticas de uso de la app.',
-                        style: TextStyle(
-                          color: Color(0xCCFFFFFF),
-                          fontSize: 12.5,
-                          height: 1.35,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
 
               if (_error != null) ...[
                 const SizedBox(height: 10),

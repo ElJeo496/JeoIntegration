@@ -145,7 +145,7 @@ class ProfileDao {
   }
 
   /// Saves the mandatory onboarding username and resized 200×200 JPEG avatar
-  /// on the active profile.
+  /// locally on the active profile.
   Future<void> saveOnboardingProfile({
     required String name,
     required Uint8List avatarBytes,
@@ -160,7 +160,7 @@ class ProfileDao {
     await profileDir.create(recursive: true);
     final avatarFile = File('${profileDir.path}/avatar.jpg');
 
-    // Resize & compress to a crisp 200×200 JPEG for local UI and telemetry
+    // Resize & compress to a crisp 200×200 JPEG for local UI
     Uint8List outBytes = avatarBytes;
     try {
       final decoded = img.decodeImage(avatarBytes);

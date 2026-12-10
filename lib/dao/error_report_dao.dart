@@ -160,14 +160,8 @@ class ErrorReportDao {
     final batch = List<Map<String, dynamic>>.from(_queue.take(20));
     try {
       _clientId ??= await TelemetryDao.loadOrCreateClientId();
-      String? name;
-      try {
-        name = userName?.call();
-      } catch (_) {}
       final payload = {
         'client_id': _clientId,
-        'nombre_usuario': ?name,
-        'perfil_activo': ?name,
         'app_version': UpdateDao.currentVersion,
         'plataforma': Platform.operatingSystem,
         'os_version': Platform.operatingSystemVersion,

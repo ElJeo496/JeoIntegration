@@ -445,7 +445,7 @@ class _ArtistPickerViewState extends State<ArtistPickerView> {
                   SliverToBoxAdapter(child: _genreChips()),
                 const SliverToBoxAdapter(child: SizedBox(height: 14)),
                 ..._gridSlivers(),
-                SliverToBoxAdapter(child: SizedBox(height: 120 + bottomInset)),
+                SliverToBoxAdapter(child: SizedBox(height: 164 + bottomInset)),
               ],
             ),
             Positioned(
@@ -590,9 +590,9 @@ class _ArtistPickerViewState extends State<ArtistPickerView> {
         sliver: SliverGrid(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3,
-            mainAxisSpacing: 14,
+            mainAxisSpacing: 12,
             crossAxisSpacing: 10,
-            childAspectRatio: 0.78,
+            childAspectRatio: 0.82,
           ),
           delegate: SliverChildBuilderDelegate(
             (context, i) {
