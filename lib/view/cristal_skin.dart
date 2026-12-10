@@ -4,7 +4,7 @@ import 'package:flutter/material.dart' show Colors;
 import '../controller/player_controller.dart';
 import '../dto/track_dto.dart';
 
-/// Jeo-inspired glass / neon player surface, adapted to Apolo's playback engine.
+/// Jeo-inspired glass / neon player surface, adapted to IvJe Music playback engine.
 class CristalSkin extends StatelessWidget {
   final PlayerController player;
   final TrackDto track;
@@ -21,13 +21,16 @@ class CristalSkin extends StatelessWidget {
       final position = player.position;
       final progress = duration.inMilliseconds <= 0 ? 0.0 :
         (position.inMilliseconds / duration.inMilliseconds).clamp(0.0, 1.0);
-      return Padding(padding: const EdgeInsets.fromLTRB(18, 10, 18, 8), child: Column(
-        mainAxisAlignment: MainAxisAlignment.center, children: [
+      return LayoutBuilder(builder: (context, constraints) {
+        final compact = constraints.maxHeight < 690;
+        final artSize = (constraints.maxWidth * (compact ? .48 : .56)).clamp(150.0, 250.0);
+        return SingleChildScrollView(physics: const BouncingScrollPhysics(), child: Padding(padding: const EdgeInsets.fromLTRB(18, 10, 18, 18), child: Column(
+        mainAxisSize: MainAxisSize.min, children: [
           Row(children: [const Icon(CupertinoIcons.sparkles, color: Color(0xFFB8F5FF), size: 18),
             const SizedBox(width: 9), const Text('CRISTAL SKIN', style: TextStyle(color: Color(0xDDFFFFFF), fontSize: 11, letterSpacing: 2.2, fontWeight: FontWeight.w800)),
             const Spacer(), _glassIcon(CupertinoIcons.slider_horizontal_3, accent, onToolbox)]),
-          const Spacer(),
-          Container(width: 205, height: 205, decoration: BoxDecoration(
+          SizedBox(height: compact ? 8 : 18),
+          Container(width: artSize, height: artSize, decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(34),
             gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight,
               colors: [accent.withOpacity(.48), const Color(0xFF101827), const Color(0xFF06090F)]),
@@ -36,29 +39,29 @@ class CristalSkin extends StatelessWidget {
             child: Stack(alignment: Alignment.center, children: [
               Positioned(top: 18, left: 18, child: Icon(CupertinoIcons.waveform, color: Colors.white.withOpacity(.35), size: 30)),
               Icon(CupertinoIcons.music_note_2, color: Colors.white.withOpacity(.92), size: 82),
-              Positioned(bottom: 16, right: 18, child: Text('APOLO', style: TextStyle(color: Colors.white.withOpacity(.65), fontSize: 10, letterSpacing: 3, fontWeight: FontWeight.bold)))])),
-          const SizedBox(height: 28),
+              Positioned(bottom: 16, right: 18, child: Text('IVJE MUSIC', style: TextStyle(color: Colors.white.withOpacity(.65), fontSize: 10, letterSpacing: 3, fontWeight: FontWeight.bold)))])),
+          SizedBox(height: compact ? 12 : 22),
           Text(track.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w800)),
           const SizedBox(height: 5), Text(track.artistLine, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withOpacity(.68), fontSize: 14)),
-          const SizedBox(height: 25),
+          SizedBox(height: compact ? 12 : 20),
           _Waveform(progress: progress, color: accent, playing: player.isPlaying, onSeek: (v) {
             if (duration > Duration.zero) player.seek(Duration(milliseconds: (duration.inMilliseconds * v).round()));
           }),
           const SizedBox(height: 8),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(_time(position), style: _timeStyle), Text('-${_time(duration-position)}', style: _timeStyle)]),
-          const SizedBox(height: 17),
+          SizedBox(height: compact ? 8 : 14),
           Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
             _glassIcon(CupertinoIcons.shuffle, player.shuffle ? accent : Colors.white70, player.toggleShuffle),
             _glassIcon(CupertinoIcons.backward_end_fill, Colors.white, player.skipPrevious),
             _glassIcon(player.isPlaying ? CupertinoIcons.pause_fill : CupertinoIcons.play_fill, Colors.white, player.togglePlayPause, large: true, accent: accent),
             _glassIcon(CupertinoIcons.forward_end_fill, Colors.white, player.skipNext),
             _glassIcon(CupertinoIcons.repeat, player.repeat.index == 0 ? Colors.white70 : accent, player.cycleRepeat)]),
-          const SizedBox(height: 18),
+          SizedBox(height: compact ? 9 : 15),
           Row(children: [Expanded(child: _action('LETRAS', CupertinoIcons.quote_bubble, onLyrics)), const SizedBox(width: 8),
             Expanded(child: _action('EFECTOS', CupertinoIcons.slider_horizontal_3, onEffects)), const SizedBox(width: 8),
             Expanded(child: _action('COLA', CupertinoIcons.list_bullet, onQueue))]),
-          const Spacer(),
-        ]));
+        ])));
+      });
     });
 
   static Widget _glassIcon(IconData icon, Color color, VoidCallback tap, {bool large = false, Color accent = const Color(0xFF20D9FF)}) => GestureDetector(onTap: tap,

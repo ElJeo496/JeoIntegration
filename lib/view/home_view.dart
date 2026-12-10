@@ -7,6 +7,7 @@ import 'package:flutter/cupertino.dart';
 import '../app/apple_music_theme.dart';
 import '../controller/download_controller.dart';
 import '../controller/home_controller.dart';
+import '../controller/local_music_controller.dart';
 import '../controller/daily_mix_controller.dart';
 import '../controller/play_history_controller.dart';
 import '../controller/player_controller.dart';
@@ -20,6 +21,7 @@ import 'about_view.dart';
 import 'artist_view.dart';
 import 'collection_view.dart';
 import 'local_playlist_view.dart';
+import 'local_music_view.dart';
 import 'offline_album_view.dart';
 import 'profile_view.dart';
 import 'settings_view.dart';
@@ -218,6 +220,7 @@ class _HomeViewState extends State<HomeView>
           widget.downloads,
           widget.profiles,
           widget.history,
+          LocalMusicController.instance,
           _mixes,
           if (playlistCtrl != null) playlistCtrl,
         ]),
@@ -301,6 +304,19 @@ class _HomeViewState extends State<HomeView>
                         onOpenNowPlaying: widget.onOpenNowPlaying,
                       ),
                     ),
+                  SliverToBoxAdapter(
+                    child: _LocalMusicHomeCard(
+                      controller: LocalMusicController.instance,
+                      onTap: () => Navigator.of(context).push(
+                        CupertinoPageRoute<void>(
+                          builder: (_) => LocalMusicView(
+                            player: widget.player,
+                            downloads: widget.downloads,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                   if (showOfflineHome)
                     ..._buildOfflineHomeSlivers(
                       context,
@@ -645,7 +661,7 @@ class _HomeViewState extends State<HomeView>
           Container(width: 28, height: 1, color: AppleMusicTheme.gold),
           const SizedBox(height: 14),
           Text(
-            'Apolo',
+            'IvJe Music',
             style: homeSerif(
               20,
               style: FontStyle.italic,
@@ -1196,4 +1212,58 @@ class _HomeTopBar extends SliverPersistentHeaderDelegate {
   @override
   bool shouldRebuild(covariant _HomeTopBar old) =>
       old.topPadding != topPadding || old.actions != actions;
+}
+
+
+class _LocalMusicHomeCard extends StatelessWidget {
+  final LocalMusicController controller;
+  final VoidCallback onTap;
+  const _LocalMusicHomeCard({required this.controller, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        final count = controller.tracks.length;
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(22, 22, 22, 8),
+          child: GestureDetector(
+            onTap: onTap,
+            child: Container(
+              padding: const EdgeInsets.all(17),
+              decoration: BoxDecoration(
+                color: const Color(0x16FFFFFF),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: const Color(0x18FFFFFF)),
+              ),
+              child: Row(children: [
+                Container(
+                  width: 46, height: 46,
+                  decoration: BoxDecoration(
+                    color: AppleMusicTheme.accent.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(CupertinoIcons.music_note_list, color: AppleMusicTheme.accent, size: 23),
+                ),
+                const SizedBox(width: 13),
+                Expanded(child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Canciones locales', style: TextStyle(color: CupertinoColors.white, fontSize: 16, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 3),
+                    Text(
+                      controller.scanning ? 'Buscando música en el teléfono…' : count == 0 ? 'Explora y reproduce tu música' : '$count canciones en tu dispositivo',
+                      style: const TextStyle(color: AppleMusicTheme.labelSecondaryDark, fontSize: 12.5),
+                    ),
+                  ],
+                )),
+                const Icon(CupertinoIcons.chevron_right, color: AppleMusicTheme.labelSecondaryDark, size: 17),
+              ]),
+            ),
+          ),
+        );
+      },
+    );
+  }
 }

@@ -129,7 +129,7 @@ class _WhatsAppInviteSheet extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           const Text(
-            '¡Bienvenido a Apolo Music!',
+            '¡Bienvenido a IvJe Music!',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: CupertinoColors.white,

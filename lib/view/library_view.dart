@@ -553,7 +553,7 @@ Future<void> _openTikTokFromClipboard(
         padding: EdgeInsets.only(top: 8),
         child: Text(
           'En TikTok toca Compartir → Copiar enlace y vuelve a tocar aquí. '
-          'También puedes elegir Compartir → Apolo, o pegar el link en Buscar.',
+          'También puedes elegir Compartir → IvJe Music, o pegar el link en Buscar.',
         ),
       ),
       actions: [

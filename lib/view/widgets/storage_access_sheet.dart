@@ -133,9 +133,9 @@ class _StorageAccessSheetBodyState extends State<_StorageAccessSheetBody> {
               ),
               const SizedBox(height: 10),
               const Text(
-                'Apolo necesita el permiso "Acceso a todos los archivos" para '
-                'guardar tus canciones en Música/Apolo y un respaldo de tu '
-                'perfil, foto, listas y configuración en Documentos/ApoloBackup.\n\n'
+                'IvJe Music necesita el permiso "Acceso a todos los archivos" para '
+                'guardar tus canciones en Música/IvJe Music y un respaldo de tu '
+                'perfil, foto, listas y configuración en Documentos/IvJe MusicBackup.\n\n'
                 'Así, aunque desinstales la app o instales una versión nueva, '
                 'tu información se recupera automáticamente.',
                 textAlign: TextAlign.center,
@@ -149,7 +149,7 @@ class _StorageAccessSheetBodyState extends State<_StorageAccessSheetBody> {
                 const SizedBox(height: 14),
                 const Text(
                   'No se concedió el permiso. Activa "Permitir acceso para '
-                  'administrar todos los archivos" para Apolo y vuelve.',
+                  'administrar todos los archivos" para IvJe Music y vuelve.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: AppleMusicTheme.accent,

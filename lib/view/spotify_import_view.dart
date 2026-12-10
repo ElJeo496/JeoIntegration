@@ -242,7 +242,7 @@ class _SpotifyImportViewState extends State<SpotifyImportView> {
                   ? '1. En Apple Music abre la playlist → ••• → Compartir → Copiar.'
                   : '1. En Spotify abre la playlist → ••• → Compartir → Copiar enlace.',
               style: style),
-          Text('2. Pégalo aquí. Apolo busca cada canción en su catálogo.', style: style),
+          Text('2. Pégalo aquí. IvJe Music busca cada canción en su catálogo.', style: style),
           Text('3. Revisa las dudosas y guárdala en tu Biblioteca.', style: style),
           const SizedBox(height: 12),
           Text(

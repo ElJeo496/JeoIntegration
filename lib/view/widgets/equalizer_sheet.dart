@@ -76,7 +76,32 @@ class EqualizerSheet extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: const Color(0x18FFFFFF),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Row(children: [
+                      const Icon(CupertinoIcons.waveform, color: AppleMusicTheme.accent, size: 20),
+                      const SizedBox(width: 10),
+                      const Expanded(child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Super Bass', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                          SizedBox(height: 2),
+                          Text('Refuerzo de frecuencias graves', style: TextStyle(color: AppleMusicTheme.labelSecondaryDark, fontSize: 11.5)),
+                        ],
+                      )),
+                      CupertinoSwitch(
+                        value: eq.superBass,
+                        activeTrackColor: AppleMusicTheme.accent,
+                        onChanged: eq.supported ? eq.setSuperBass : null,
+                      ),
+                    ]),
+                  ),
+                  const SizedBox(height: 16),
                   AnimatedOpacity(
                     duration: const Duration(milliseconds: 220),
                     opacity: eq.enabled ? 1 : 0.45,

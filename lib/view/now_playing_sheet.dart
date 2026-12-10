@@ -993,7 +993,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet>
   void _showJeoToolbox() {
     showCupertinoModalPopup<void>(context: context, builder: (context) => CupertinoActionSheet(
       title: const Text('Caja de herramientas'),
-      message: const Text('Herramientas integradas con el motor de audio de Apolo'),
+      message: const Text('Herramientas integradas con el motor de audio de IvJe Music'),
       actions: [
         CupertinoActionSheetAction(onPressed: () { Navigator.pop(context); setState(() => _mode = _NowPlayingMode.lyrics); }, child: const Text('Letras sincronizadas')),
         CupertinoActionSheetAction(onPressed: () { Navigator.pop(context); EqualizerSheet.show(this.context, widget.player.equalizer); }, child: const Text('Ecualizador y efectos')),

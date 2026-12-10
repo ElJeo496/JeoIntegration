@@ -80,7 +80,7 @@ class AuthorPromoModal extends StatelessWidget {
                         ),
                         SizedBox(width: 5),
                         Text(
-                          'Autor de la app Apolo Music',
+                          'Autor de la app IvJe Music',
                           style: TextStyle(
                             color: AppleMusicTheme.accent,
                             fontSize: 11.5,

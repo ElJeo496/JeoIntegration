@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:flutter/cupertino.dart';
 
@@ -16,7 +15,6 @@ import '../controller/profile_controller.dart';
 import '../controller/radar_controller.dart';
 import '../controller/search_controller.dart';
 import '../dao/apple_music_import_dao.dart';
-import '../dao/author_promo_dao.dart';
 import '../dao/error_report_dao.dart';
 import '../dao/link_song_dao.dart';
 import '../dao/share_intent_dao.dart';
@@ -38,13 +36,11 @@ import 'now_playing_sheet.dart';
 import 'search_view.dart';
 import 'spotify_import_view.dart';
 import 'youtube_link_opener.dart';
-import 'widgets/author_promo_banner.dart';
 import 'widgets/mini_player.dart';
 import 'widgets/recover_songs_prompt.dart';
 import 'widgets/storage_access_sheet.dart';
 import 'widgets/update_progress_pill.dart';
 import 'widgets/user_onboarding_dialog.dart';
-import 'widgets/whatsapp_invite_dialog.dart';
 
 /// Root Apple Music shell: CupertinoTabScaffold (Inicio, Biblioteca, Buscar)
 /// with floating frosted-glass MiniPlayer docked right above the tab bar.
@@ -99,11 +95,7 @@ class _RootShellState extends State<RootShell> {
       RadarController(widget.ytmDao, widget.profileController);
   String? _tasteProfileId;
 
-  late final AuthorPromoDao _promoDao;
-  final Random _rng = Random();
-  Timer? _promoTimer;
   AutoUpdater? _autoUpdater;
-  bool _promoModalOpen = false;
 
   /// Last tab the user was on, tracked here because CupertinoTabScaffold
   /// updates the controller before calling tabBar.onTap.
@@ -124,7 +116,6 @@ class _RootShellState extends State<RootShell> {
   void initState() {
     super.initState();
     widget.profileController.addListener(_syncTaste);
-    _promoDao = AuthorPromoDao();
     ShareIntentDao.onShared = _handleShared;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // Ask for shared-storage access FIRST: app data init (backup restore,
@@ -140,8 +131,6 @@ class _RootShellState extends State<RootShell> {
       }
       if (!mounted) return;
       _syncTaste();
-      await WhatsAppCommunity.maybeShowFirstLaunchInvite(context);
-      if (!mounted) return;
       // Profile already set up before this launch = not a fresh install.
       final wasSetUp = await UserOnboardingDialog.isCompleted(
         widget.profileController,
@@ -165,7 +154,6 @@ class _RootShellState extends State<RootShell> {
       if (shared != null && mounted) _handleShared(shared);
       if (!mounted) return;
       await RecoverSongsPrompt.maybeShow(context, widget.downloadController);
-      _scheduleNextAuthorPromo(initial: true);
       if (!mounted) return;
       // Silent self-updates from softwarescobedo.com.mx (see AutoUpdater).
       await UpdateDao.maybeAskInstallPermission(context);
@@ -246,40 +234,6 @@ class _RootShellState extends State<RootShell> {
     }
   }
 
-  void _scheduleNextAuthorPromo({bool initial = false}) {
-    _promoTimer?.cancel();
-    final delaySec = initial
-        ? 60 + _rng.nextInt(120) // 1m – 3m after launch
-        : 7200 + _rng.nextInt(7200); // 2h – 4h (max 3 times/day)
-    _promoTimer = Timer(Duration(seconds: delaySec), () async {
-      if (!mounted) return;
-      final isForeground =
-          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed ||
-              WidgetsBinding.instance.lifecycleState == null;
-      if (isForeground && !_promoModalOpen && await _promoDao.canShowPromoToday()) {
-        final track = await _promoDao.pickRandomAuthorTrack();
-        if (track != null && mounted) {
-          _promoModalOpen = true;
-          await _promoDao.markPromoShown();
-          try {
-            if (!mounted) return;
-            await AuthorPromoModal.show(
-              context,
-              track: track,
-              onPlay: () {
-                widget.onPromoPlay?.call(track);
-                widget.playerController.playTrack(track);
-              },
-            );
-          } finally {
-            _promoModalOpen = false;
-          }
-        }
-      }
-      _scheduleNextAuthorPromo();
-    });
-  }
-
   /// Keeps [TasteDao.active] on the profile in use (the player's radio
   /// filters with it).
   void _syncTaste() {
@@ -294,7 +248,6 @@ class _RootShellState extends State<RootShell> {
     widget.profileController.removeListener(_syncTaste);
     _mixes.dispose();
     _radar.dispose();
-    _promoTimer?.cancel();
     ShareIntentDao.onShared = null;
     _autoUpdater?.dispose();
     _tabController.dispose();

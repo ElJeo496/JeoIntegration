@@ -286,7 +286,7 @@ class _LocalMusicViewState extends State<LocalMusicView> {
             ),
             const SizedBox(height: 18),
             Text(
-              'Tu música, en Apolo',
+              'Tu música, en IvJe Music',
               style: TextStyle(
                 color: AppleMusicTheme.labelPrimary(context),
                 fontSize: 21,
