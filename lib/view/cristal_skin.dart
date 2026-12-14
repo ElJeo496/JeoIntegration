@@ -3,14 +3,15 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart' show Colors;
 import '../controller/player_controller.dart';
 import '../dto/track_dto.dart';
+import 'widgets/artwork_image.dart';
 
 /// Jeo-inspired glass / neon player surface, adapted to IvJe Music playback engine.
 class CristalSkin extends StatelessWidget {
   final PlayerController player;
   final TrackDto track;
-  final VoidCallback onLyrics, onQueue, onEffects, onToolbox;
+  final VoidCallback onLyrics, onQueue, onEffects, onToolbox, onArtwork, onShareLyrics;
   const CristalSkin({super.key, required this.player, required this.track,
-    required this.onLyrics, required this.onQueue, required this.onEffects, required this.onToolbox});
+    required this.onLyrics, required this.onQueue, required this.onEffects, required this.onToolbox, required this.onArtwork, required this.onShareLyrics});
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
@@ -28,7 +29,12 @@ class CristalSkin extends StatelessWidget {
         mainAxisSize: MainAxisSize.min, children: [
           Row(children: [const Icon(CupertinoIcons.sparkles, color: Color(0xFFB8F5FF), size: 18),
             const SizedBox(width: 9), const Text('CRISTAL SKIN', style: TextStyle(color: Color(0xDDFFFFFF), fontSize: 11, letterSpacing: 2.2, fontWeight: FontWeight.w800)),
-            const Spacer(), _glassIcon(CupertinoIcons.slider_horizontal_3, accent, onToolbox)]),
+            const Spacer(),
+            _glassIcon(CupertinoIcons.photo, Colors.white, onArtwork),
+            const SizedBox(width: 7),
+            _glassIcon(CupertinoIcons.share, Colors.white, onShareLyrics),
+            const SizedBox(width: 7),
+            _glassIcon(CupertinoIcons.slider_horizontal_3, accent, onToolbox)]),
           SizedBox(height: compact ? 8 : 18),
           Container(width: artSize, height: artSize, decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(34),
@@ -36,10 +42,16 @@ class CristalSkin extends StatelessWidget {
               colors: [accent.withOpacity(.48), const Color(0xFF101827), const Color(0xFF06090F)]),
             border: Border.all(color: Colors.white.withOpacity(.26)),
             boxShadow: [BoxShadow(color: accent.withOpacity(.22), blurRadius: 38, spreadRadius: 2)]),
+            clipBehavior: Clip.antiAlias,
             child: Stack(alignment: Alignment.center, children: [
-              Positioned(top: 18, left: 18, child: Icon(CupertinoIcons.waveform, color: Colors.white.withOpacity(.35), size: 30)),
-              Icon(CupertinoIcons.music_note_2, color: Colors.white.withOpacity(.92), size: 82),
-              Positioned(bottom: 16, right: 18, child: Text('IVJE MUSIC', style: TextStyle(color: Colors.white.withOpacity(.65), fontSize: 10, letterSpacing: 3, fontWeight: FontWeight.bold)))])),
+              Positioned.fill(child: ArtworkImage(thumbs: track.thumbs, size: artSize, borderRadius: 34, cdnPx: 600)),
+              Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(34),
+                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+                  colors: [Colors.black.withOpacity(.06), Colors.black.withOpacity(.48)]),
+              ))),
+              Positioned(top: 18, left: 18, child: Icon(CupertinoIcons.waveform, color: Colors.white.withOpacity(.78), size: 30)),
+              Positioned(bottom: 16, right: 18, child: Text('IVJE MUSIC', style: TextStyle(color: Colors.white.withOpacity(.88), fontSize: 10, letterSpacing: 3, fontWeight: FontWeight.bold)))])),
           SizedBox(height: compact ? 12 : 22),
           Text(track.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w800)),
           const SizedBox(height: 5), Text(track.artistLine, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withOpacity(.68), fontSize: 14)),

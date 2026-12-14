@@ -10,6 +10,7 @@ import '../controller/playlist_controller.dart';
 import '../dto/download_dto.dart';
 import '../dto/track_dto.dart';
 import 'lyrics_view.dart';
+import 'artwork_search_sheet.dart';
 import 'queue_view.dart';
 import 'widgets/canvas_background.dart';
 import 'widgets/artwork_image.dart';
@@ -17,6 +18,7 @@ import 'widgets/download_indicator.dart';
 import 'widgets/equalizer_sheet.dart';
 import 'widgets/sleep_timer_sheet.dart';
 import 'widgets/swipe_artwork_carousel.dart';
+import 'widgets/lyrics_share_sheet.dart';
 import 'widgets/favorite_star_button.dart';
 import 'widgets/volume_slider.dart';
 import 'cristal_skin.dart';
@@ -317,6 +319,27 @@ class _NowPlayingSheetState extends State<NowPlayingSheet>
                                   ),
                                 ),
                               ),
+                              Positioned(
+                                left: 12,
+                                top: 0,
+                                bottom: 0,
+                                child: Center(
+                                  child: CupertinoButton(
+                                    padding: const EdgeInsets.all(7),
+                                    minimumSize: Size.zero,
+                                    onPressed: () => ArtworkSearchSheet.show(
+                                      context,
+                                      track,
+                                      widget.player,
+                                    ),
+                                    child: const Icon(
+                                      CupertinoIcons.photo,
+                                      color: Color(0xDDFFFFFF),
+                                      size: 22,
+                                    ),
+                                  ),
+                                ),
+                              ),
                               if (playlists != null &&
                                   _mode != _NowPlayingMode.queue)
                                 Positioned(
@@ -400,7 +423,8 @@ class _NowPlayingSheetState extends State<NowPlayingSheet>
 
                         // Compact header when in Lyrics or Queue mode
                         // Tapping artwork/title OR "Carátula" pill returns to artwork view.
-                        if (_mode != _NowPlayingMode.artwork)
+                        if (_mode != _NowPlayingMode.artwork &&
+                            _mode != _NowPlayingMode.crystal)
                           GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: () =>
@@ -506,6 +530,8 @@ class _NowPlayingSheetState extends State<NowPlayingSheet>
                               onQueue: () => setState(() => _mode = _NowPlayingMode.queue),
                               onEffects: () => EqualizerSheet.show(context, widget.player.equalizer),
                               onToolbox: _showJeoToolbox,
+                              onArtwork: () => ArtworkSearchSheet.show(context, track, widget.player),
+                              onShareLyrics: _shareCurrentLyrics,
                             ),
                           },
                         ),
@@ -518,7 +544,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet>
                           const SizedBox(height: 10),
                           const VolumeSlider(),
                           const SizedBox(height: 14),
-                        ] else ...[
+                        ] else if (_mode != _NowPlayingMode.crystal) ...[
                           Padding(
                             padding: const EdgeInsets.only(top: 6, bottom: 4),
                             child: _buildTransportControls(compact: true),
@@ -533,7 +559,8 @@ class _NowPlayingSheetState extends State<NowPlayingSheet>
                         ],
 
                         // Bottom Apple Music mode bar (Lyrics, Download, Queue)
-                        _buildBottomBar(track, downloaded, dlTask),
+                        if (_mode != _NowPlayingMode.crystal)
+                          _buildBottomBar(track, downloaded, dlTask),
                       ],
                     ),
                   ),
@@ -987,6 +1014,40 @@ class _NowPlayingSheetState extends State<NowPlayingSheet>
           ),
         ],
       ),
+    );
+  }
+
+  void _shareCurrentLyrics() {
+    final track = widget.player.currentTrack;
+    final active = widget.lyrics.activeLyrics;
+    if (track == null || active == null || active.lines.isEmpty) {
+      showCupertinoDialog<void>(
+        context: context,
+        builder: (ctx) => CupertinoAlertDialog(
+          title: const Text('Letras no disponibles'),
+          content: const Text('Primero carga las letras de esta canción para poder compartirlas.'),
+          actions: [CupertinoDialogAction(onPressed: () => Navigator.pop(ctx), child: const Text('OK'))],
+        ),
+      );
+      return;
+    }
+    final lines = <String>[];
+    var initialIndex = 0;
+    final activeIndex = widget.lyrics.activeLineIndex(widget.player.position);
+    for (var i = 0; i < active.lines.length; i++) {
+      final line = active.lines[i];
+      final value = line.text.trim();
+      if (line.instrumental || value.isEmpty) continue;
+      if (i <= activeIndex) initialIndex = lines.length;
+      lines.add(value);
+    }
+    if (lines.isEmpty) return;
+    LyricsShareSheet.show(
+      context,
+      track: track,
+      lines: lines,
+      initialIndex: initialIndex.clamp(0, lines.length - 1),
+      palette: widget.player.palette,
     );
   }
 

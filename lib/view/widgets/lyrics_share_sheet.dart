@@ -126,11 +126,28 @@ class _LyricsShareSheetState extends State<LyricsShareSheet> {
       );
       await file.writeAsBytes(bytes.buffer.asUint8List(), flush: true);
       final box = context.findRenderObject() as RenderBox?;
+      final sharedFiles = <XFile>[XFile(file.path, mimeType: 'image/png')];
+      // For local-library tracks, attach the original audio alongside the lyric
+      // card. The receiver gets both files; this is not advertised as an MP4.
+      final audioPath = widget.track.localPath;
+      if (widget.track.isLocal && audioPath != null && await File(audioPath).exists()) {
+        final ext = audioPath.toLowerCase().split('.').last;
+        final mime = switch (ext) {
+          'mp3' => 'audio/mpeg',
+          'm4a' || 'mp4' => 'audio/mp4',
+          'aac' => 'audio/aac',
+          'wav' => 'audio/wav',
+          'ogg' || 'opus' => 'audio/ogg',
+          'flac' => 'audio/flac',
+          _ => 'application/octet-stream',
+        };
+        sharedFiles.add(XFile(audioPath, mimeType: mime));
+      }
       await SharePlus.instance.share(
         ShareParams(
-          files: [XFile(file.path, mimeType: 'image/png')],
+          files: sharedFiles,
           text:
-              '${widget.track.title} · ${widget.track.artistLine} — escuchado en IvJe Music',
+              '${widget.track.title} · ${widget.track.artistLine} — compartido desde IvJe Music',
           sharePositionOrigin: box == null
               ? null
               : box.localToGlobal(Offset.zero) & box.size,
