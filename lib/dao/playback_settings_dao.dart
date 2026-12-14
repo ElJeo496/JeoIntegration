@@ -22,6 +22,8 @@ class PlaybackSettings {
   final int crossfadeSeconds;
   final StreamQuality wifiQuality;
   final StreamQuality mobileQuality;
+  /// Quality used for newly saved offline audio files.
+  final StreamQuality downloadQuality;
 
   /// With no connection, skip songs that aren't downloaded instead of
   /// stopping on an error.
@@ -33,6 +35,7 @@ class PlaybackSettings {
     this.crossfadeSeconds = 0,
     this.wifiQuality = StreamQuality.high,
     this.mobileQuality = StreamQuality.high,
+    this.downloadQuality = StreamQuality.high,
     this.offlineSkip = true,
     this.autoplayRadio = true,
     this.canvas = CanvasMode.wifi,
@@ -42,6 +45,7 @@ class PlaybackSettings {
     int? crossfadeSeconds,
     StreamQuality? wifiQuality,
     StreamQuality? mobileQuality,
+    StreamQuality? downloadQuality,
     bool? offlineSkip,
     bool? autoplayRadio,
     CanvasMode? canvas,
@@ -50,6 +54,7 @@ class PlaybackSettings {
         crossfadeSeconds: crossfadeSeconds ?? this.crossfadeSeconds,
         wifiQuality: wifiQuality ?? this.wifiQuality,
         mobileQuality: mobileQuality ?? this.mobileQuality,
+        downloadQuality: downloadQuality ?? this.downloadQuality,
         offlineSkip: offlineSkip ?? this.offlineSkip,
         autoplayRadio: autoplayRadio ?? this.autoplayRadio,
         canvas: canvas ?? this.canvas,
@@ -59,6 +64,7 @@ class PlaybackSettings {
         'crossfade': crossfadeSeconds,
         'wifi_quality': wifiQuality.name,
         'mobile_quality': mobileQuality.name,
+        'download_quality': downloadQuality.name,
         'offline_skip': offlineSkip,
         'autoplay_radio': autoplayRadio,
         'canvas': canvas.name,
@@ -71,6 +77,7 @@ class PlaybackSettings {
       crossfadeSeconds: ((j['crossfade'] as num?)?.toInt() ?? 0).clamp(0, 12),
       wifiQuality: q(j['wifi_quality']),
       mobileQuality: q(j['mobile_quality']),
+      downloadQuality: q(j['download_quality']),
       offlineSkip: j['offline_skip'] as bool? ?? true,
       autoplayRadio: j['autoplay_radio'] as bool? ?? true,
       canvas: CanvasMode.values.firstWhere(

@@ -12,6 +12,7 @@ import '../dto/lyrics_dto.dart';
 import '../dto/track_dto.dart';
 import 'art_dao.dart';
 import 'backup_dao.dart';
+import 'playback_settings_dao.dart';
 import 'lyrics_dao.dart';
 import 'storage_access_dao.dart';
 import 'stream_dao.dart';
@@ -216,9 +217,16 @@ class DownloadDao {
       return existing;
     }
 
-    // Downloads always take AAC (preferOpus: false) so the file is standard .m4a
-    final stream = await _streamDao.resolveAudio(track.id,
-        preferOpus: false, track: track);
+    // The selected offline quality is persisted with playback preferences.
+    // High prefers 256 kbps AAC when available; Normal targets ~128 kbps;
+    // Saver may select a smaller Opus/AAC stream to reduce storage use.
+    final downloadSettings = await PlaybackSettingsDao.load();
+    final stream = await _streamDao.resolveAudio(
+      track.id,
+      preferOpus: false,
+      track: track,
+      quality: downloadSettings.downloadQuality,
+    );
     if (stream.isHls) {
       throw Exception('Esta canción solo está disponible en HLS y no admite descarga directa .m4a');
     }

@@ -606,6 +606,19 @@ class _PlaybackSettingsCard extends StatelessWidget {
 
   static String _fadeLabel(int s) => s == 0 ? 'Apagado' : '$s segundos';
 
+  Future<void> _pickDownloadQuality(BuildContext context) async {
+    final current = player.settings.downloadQuality;
+    final q = await _pick<StreamQuality>(
+      context,
+      title: 'Calidad de descargas offline',
+      message: 'Se aplica a las próximas descargas. Las canciones que ya guardaste no cambian; para usar otra calidad tendrás que eliminarlas y descargarlas de nuevo. Alta prioriza AAC de hasta 256 kbps cuando la fuente lo ofrece.',
+      values: StreamQuality.values,
+      current: current,
+      label: (q) => '${q.label} · ${q.detail}',
+    );
+    if (q != null) player.setDownloadQuality(q);
+  }
+
   Future<void> _pickQuality(BuildContext context, {required bool mobile}) async {
     final current =
         mobile ? player.settings.mobileQuality : player.settings.wifiQuality;
@@ -613,8 +626,8 @@ class _PlaybackSettingsCard extends StatelessWidget {
       context,
       title: mobile ? 'Calidad con datos móviles' : 'Calidad con Wi-Fi',
       message: mobile
-          ? 'Ahorro de datos gasta cerca de una cuarta parte. Las descargas '
-              'siempre se guardan en la mejor calidad.'
+          ? 'Ahorro de datos reduce el consumo. La calidad de las descargas '
+              'offline se configura por separado.'
           : null,
       values: StreamQuality.values,
       current: current,
@@ -674,6 +687,16 @@ class _PlaybackSettingsCard extends StatelessWidget {
                 additionalInfo: Text(st.mobileQuality.label),
                 trailing: const CupertinoListTileChevron(),
                 onTap: () => _pickQuality(context, mobile: true),
+              ),
+              CupertinoListTile(
+                leading: const Icon(CupertinoIcons.cloud_download,
+                    color: AppleMusicTheme.accent),
+                title: Text('Calidad de descargas offline',
+                    style: TextStyle(color: primary)),
+                subtitle: const Text('Se aplica a las próximas canciones que guardes'),
+                additionalInfo: Text(st.downloadQuality.label),
+                trailing: const CupertinoListTileChevron(),
+                onTap: () => _pickDownloadQuality(context),
               ),
               if (Platform.isAndroid || Platform.isIOS)
                 CupertinoListTile(

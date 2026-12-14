@@ -282,6 +282,10 @@ class PlayerController extends ChangeNotifier {
     _saveSettings(_settings.copyWith(mobileQuality: q));
   }
 
+  /// Quality selected for future offline downloads (does not alter streaming).
+  void setDownloadQuality(StreamQuality q) =>
+      _saveSettings(_settings.copyWith(downloadQuality: q));
+
   void setOfflineSkip(bool value) =>
       _saveSettings(_settings.copyWith(offlineSkip: value));
   String? get error => _error;
