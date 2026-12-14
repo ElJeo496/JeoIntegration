@@ -590,9 +590,9 @@ class _ArtistPickerViewState extends State<ArtistPickerView> {
         sliver: SliverGrid(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3,
-            mainAxisSpacing: 12,
+            mainAxisSpacing: 14,
             crossAxisSpacing: 10,
-            childAspectRatio: 0.82,
+            mainAxisExtent: 244,
           ),
           delegate: SliverChildBuilderDelegate(
             (context, i) {
@@ -758,9 +758,11 @@ class _ArtistTile extends StatelessWidget {
         onTap: onTap,
         child: LayoutBuilder(
           builder: (context, c) {
-            final size = c.maxWidth - 8;
-            return Column(
-              children: [
+            final size = (c.maxWidth - 20).clamp(0.0, 184.0).toDouble();
+            return RepaintBoundary(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
                 AnimatedScale(
                   scale: selected ? 0.92 : 1,
                   duration: const Duration(milliseconds: 160),
@@ -817,21 +819,27 @@ class _ArtistTile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  artist.name,
-                  maxLines: 2,
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: selected
-                        ? CupertinoColors.white
-                        : const Color(0xDDFFFFFF),
-                    fontSize: 13,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                    height: 1.15,
+                  SizedBox(
+                    height: 34,
+                    child: Center(
+                      child: Text(
+                        artist.name,
+                        maxLines: 2,
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: selected
+                              ? CupertinoColors.white
+                              : const Color(0xDDFFFFFF),
+                          fontSize: 13,
+                          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                          height: 1.15,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             );
           },
         ),
