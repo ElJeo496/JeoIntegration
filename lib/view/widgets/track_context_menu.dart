@@ -8,6 +8,7 @@ import '../../controller/download_controller.dart';
 import '../../controller/player_controller.dart';
 import '../../controller/playlist_controller.dart';
 import '../../dto/track_dto.dart';
+import '../artwork_search_sheet.dart';
 import 'artwork_image.dart';
 
 /// Apple Music-style blurred long-press context menu with floating artwork
@@ -135,6 +136,17 @@ Future<void> showTrackContextMenu(
                                 playerController.playNextInQueue(track);
                               },
                             ),
+                            if (track.isLocal) ...[
+                              _divider(),
+                              _ContextActionRow(
+                                label: 'Buscar portada',
+                                icon: CupertinoIcons.photo,
+                                onTap: () {
+                                  Navigator.pop(ctx);
+                                  ArtworkSearchSheet.show(context, track, playerController);
+                                },
+                              ),
+                            ],
                             _divider(),
                             _ContextActionRow(
                               label: 'Agregar a la cola',

@@ -180,7 +180,9 @@ class LyricsController extends ChangeNotifier {
         _lyricsSet = online;
         _selectedProvider =
             online.sources.isNotEmpty ? online.sources.first.provider : null;
-        if (!online.isEmpty && _downloadDao.isDownloaded(track.id)) {
+        if (!online.isEmpty && (track.isLocal || _downloadDao.isDownloaded(track.id))) {
+          // Local-file IDs are app-private keys only; LyricsDao sends title/artist
+          // to LRCLib and never transmits the filesystem path.
           await _downloadDao.saveOfflineLyrics(track.id, online);
         }
       }

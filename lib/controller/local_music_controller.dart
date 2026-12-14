@@ -111,7 +111,17 @@ class LocalMusicController extends ChangeNotifier {
     notifyListeners();
     try {
       final found = await _dao.scan(_folders);
-      _tracks = _sorted(found);
+      // Keep user-selected covers across rescans; the native scanner only
+      // reports embedded artwork and must not erase a manual replacement.
+      final previousCovers = <String, List<ThumbDto>>{
+        for (final track in _tracks)
+          if (track.thumbs.isNotEmpty) track.id: track.thumbs,
+      };
+      final merged = found.map((track) {
+        final saved = previousCovers[track.id];
+        return saved == null ? track : track.copyWith(thumbs: saved);
+      }).toList();
+      _tracks = _sorted(merged);
       _scannedAt = DateTime.now();
       await _dao.save(_folders, _tracks, _scannedAt);
     } catch (_) {
@@ -120,6 +130,19 @@ class LocalMusicController extends ChangeNotifier {
       _scanning = false;
       notifyListeners();
     }
+  }
+
+  /// Applies a manually selected online cover to a local track and persists it.
+  Future<void> updateArtwork(String trackId, String artworkUrl) async {
+    if (artworkUrl.trim().isEmpty) return;
+    final index = _tracks.indexWhere((t) => t.id == trackId);
+    if (index < 0) return;
+    final updated = _tracks[index].copyWith(thumbs: [
+      ThumbDto(url: artworkUrl, width: 600, height: 600),
+    ]);
+    _tracks = List<TrackDto>.from(_tracks)..[index] = updated;
+    await _dao.save(_folders, _tracks, _scannedAt);
+    notifyListeners();
   }
 
   void setSort(LocalMusicSort sort) {

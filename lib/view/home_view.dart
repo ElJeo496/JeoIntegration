@@ -22,6 +22,7 @@ import 'artist_view.dart';
 import 'collection_view.dart';
 import 'local_playlist_view.dart';
 import 'local_music_view.dart';
+import 'online_radios_view.dart';
 import 'offline_album_view.dart';
 import 'profile_view.dart';
 import 'settings_view.dart';
@@ -314,6 +315,39 @@ class _HomeViewState extends State<HomeView>
                             downloads: widget.downloads,
                           ),
                         ),
+                      ),
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 18),
+                      child: CupertinoButton(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                        color: const Color(0xFF202027),
+                        borderRadius: BorderRadius.circular(16),
+                        onPressed: () => Navigator.of(context).push(
+                          CupertinoPageRoute<void>(builder: (_) => const OnlineRadiosView()),
+                        ),
+                        child: Row(children: [
+                          Container(
+                            width: 44, height: 44,
+                            decoration: BoxDecoration(
+                              color: AppleMusicTheme.accent.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Icon(CupertinoIcons.dot_radiowaves_left_right, color: AppleMusicTheme.accent, size: 23),
+                          ),
+                          const SizedBox(width: 12),
+                          const Expanded(child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Radios online', style: TextStyle(color: CupertinoColors.white, fontSize: 16, fontWeight: FontWeight.w700)),
+                              SizedBox(height: 3),
+                              Text('Escucha emisoras en vivo', style: TextStyle(color: Color(0xFFAAAAAF), fontSize: 12.5)),
+                            ],
+                          )),
+                          const Icon(CupertinoIcons.chevron_right, color: Color(0xFFAAAAAF), size: 18),
+                        ]),
                       ),
                     ),
                   ),

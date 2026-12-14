@@ -227,6 +227,26 @@ class PlayerController extends ChangeNotifier {
           ? _queue[_currentIndex]
           : null;
 
+  /// Refreshes artwork metadata for every occurrence of a track in the queue.
+  void updateTrackArtwork(String trackId, String artworkUrl) {
+    if (artworkUrl.trim().isEmpty) return;
+    final updatedThumbs = [ThumbDto(url: artworkUrl, width: 600, height: 600)];
+    var changed = false;
+    for (var i = 0; i < _queue.length; i++) {
+      if (_queue[i].id == trackId) {
+        _queue[i] = _queue[i].copyWith(thumbs: updatedThumbs);
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    final current = currentTrack;
+    if (current?.id == trackId) {
+      _publishMediaItem(current!);
+      unawaited(_updatePalette(current));
+    }
+    notifyListeners();
+  }
+
   List<TrackDto> get queue => List.unmodifiable(_queue);
   int get currentIndex => _currentIndex;
   bool get loadingTrack => _loadingTrack;
